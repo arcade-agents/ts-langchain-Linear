@@ -259,6 +259,25 @@ The following tools require human confirmation before execution:
 - `Linear_UpdateInitiative`
 - `Linear_UpdateIssue`
 - `Linear_UpdateProject`
+- `Linear_AddDocumentComment`
+- `Linear_ArchiveStatusUpdate`
+- `Linear_CreateDocument`
+- `Linear_CreateLabel`
+- `Linear_CreateProjectStatus`
+- `Linear_CreateStatusUpdate`
+- `Linear_DeleteComment`
+- `Linear_DeleteLabel`
+- `Linear_RemoveAttachment`
+- `Linear_RemoveIssueRelation`
+- `Linear_ReplyToDocumentComment`
+- `Linear_ResolveComment`
+- `Linear_RetireLabel`
+- `Linear_TrashDocument`
+- `Linear_UpdateDocument`
+- `Linear_UpdateLabel`
+- `Linear_UpdateStatusUpdate`
+- `Linear_UpsertAttachment`
+- `Linear_UpsertMilestone`
 
 
 ## Getting Started

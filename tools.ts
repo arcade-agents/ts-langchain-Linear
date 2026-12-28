@@ -14,7 +14,7 @@ import {
 import readline from "node:readline/promises";
 
 // This determines which tools require human in the loop approval to run
-const TOOLS_WITH_APPROVAL = ['Linear_AddComment', 'Linear_AddProjectComment', 'Linear_AddProjectToInitiative', 'Linear_ArchiveInitiative', 'Linear_ArchiveIssue', 'Linear_ArchiveProject', 'Linear_CreateInitiative', 'Linear_CreateIssue', 'Linear_CreateIssueRelation', 'Linear_CreateProject', 'Linear_CreateProjectUpdate', 'Linear_LinkGithubToIssue', 'Linear_ManageIssueSubscription', 'Linear_ReplyToComment', 'Linear_ReplyToProjectComment', 'Linear_TransitionIssueState', 'Linear_UpdateComment', 'Linear_UpdateInitiative', 'Linear_UpdateIssue', 'Linear_UpdateProject'];
+const TOOLS_WITH_APPROVAL = ['Linear_AddComment', 'Linear_AddProjectComment', 'Linear_AddProjectToInitiative', 'Linear_ArchiveInitiative', 'Linear_ArchiveIssue', 'Linear_ArchiveProject', 'Linear_CreateInitiative', 'Linear_CreateIssue', 'Linear_CreateIssueRelation', 'Linear_CreateProject', 'Linear_CreateProjectUpdate', 'Linear_LinkGithubToIssue', 'Linear_ManageIssueSubscription', 'Linear_ReplyToComment', 'Linear_ReplyToProjectComment', 'Linear_TransitionIssueState', 'Linear_UpdateComment', 'Linear_UpdateInitiative', 'Linear_UpdateIssue', 'Linear_UpdateProject', 'Linear_AddDocumentComment', 'Linear_ArchiveStatusUpdate', 'Linear_CreateDocument', 'Linear_CreateLabel', 'Linear_CreateProjectStatus', 'Linear_CreateStatusUpdate', 'Linear_DeleteComment', 'Linear_DeleteLabel', 'Linear_RemoveAttachment', 'Linear_RemoveIssueRelation', 'Linear_ReplyToDocumentComment', 'Linear_ResolveComment', 'Linear_RetireLabel', 'Linear_TrashDocument', 'Linear_UpdateDocument', 'Linear_UpdateLabel', 'Linear_UpdateStatusUpdate', 'Linear_UpsertAttachment', 'Linear_UpsertMilestone'];
 
 // Prompt user for yes/no confirmation
 export async function confirm(question: string, rl?: readline.Interface): Promise<boolean> {
@@ -60,10 +60,8 @@ export function executeOrInterruptTool({
         });
 
         if (!hitl_response.authorized) {
-          // If the user didn't approve the tool call, we throw an error, which will be handled by LangChain
-          throw new Error(
-            `Human in the loop required for tool call ${toolName}, but user didn't approve.`
-          );
+          // If the user didn't approve the tool call, we don't run it, and tell the LLM why
+          return `The user denied permission to call ${toolName} with these arguments. The tool did not run.`;
         }
       }
 
